@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+jinja2
+python-multipart
+itsdangerous
+discord.py
+pytest

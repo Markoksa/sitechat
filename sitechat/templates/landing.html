@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ business }}: chat that turns visitors into customers</title>
+<meta name="description" content="Add a chat widget to your website with one line of code. It answers questions, captures leads, books calls and hands over to your team.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235b5bf0'/%3E%3Cpath d='M8 9h16v10H14l-6 5z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfbfe;--bg2:#f2f3fb;--ink:#0e1120;--ink2:#3a4157;--muted:#646d85;--line:#e4e7f2;--card:#fff;--brand:#5b5bf0;--brand2:#9b5cf6;--ok:#12a671;--glow:rgba(91,91,240,.28);--shadow:0 1px 2px rgba(16,20,45,.05),0 12px 32px rgba(16,20,45,.07);--r:20px}
+@media (prefers-color-scheme:dark){:root{--bg:#080a12;--bg2:#0e111c;--ink:#f1f2fa;--ink2:#c3c8dc;--muted:#99a2ba;--line:#222839;--card:#121624;--glow:rgba(124,92,246,.35);--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 36px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:760;letter-spacing:-.028em;line-height:1.08;margin:0}
+.grad{background:linear-gradient(120deg,var(--brand) 10%,var(--brand2) 60%,#d96bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+header .wrap{display:flex;align-items:center;gap:8px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em;margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;box-shadow:0 4px 12px var(--glow)}.logo svg{width:16px;fill:#fff}
+header nav{display:flex;gap:4px;margin-right:12px}header nav a{color:var(--muted);font-weight:550;font-size:14.5px;padding:8px 13px;border-radius:10px}header nav a:hover{color:var(--ink);background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:13px 24px;border-radius:13px;font-weight:650;font-size:15.5px;box-shadow:0 10px 26px var(--glow),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s;white-space:nowrap;border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px var(--glow),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}.btn.ghost:hover{box-shadow:var(--shadow)}
+.btn.sm{padding:9px 18px;font-size:14.5px;border-radius:11px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
+section{padding:104px 0}.head{max-width:680px;margin:0 auto 56px;text-align:center}.head h2{font-size:clamp(30px,3.8vw,46px)}.head p{color:var(--muted);font-size:18px;margin:16px 0 0}
+
+/* hero */
+.hero{position:relative;padding:76px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 380px at 12% -5%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 70%),radial-gradient(640px 360px at 92% 10%,color-mix(in srgb,var(--brand2) 20%,transparent),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);opacity:.9}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:99px;padding:7px 15px 7px 11px;font-size:13.5px;font-weight:600;color:var(--ink2)}.pill b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+h1{font-size:clamp(40px,4.5vw,60px);margin:22px 0 22px;line-height:1.03;letter-spacing:-.04em}
+.lead{font-size:19.5px;line-height:1.55;color:var(--ink2);max-width:540px;margin:0}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.fine{margin:18px 0 0;color:var(--muted);font-size:14px}
+.stats{display:flex;gap:34px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}.stats div{font-size:13.5px;color:var(--muted)}.stats b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+
+.browser{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px -20px var(--glow),var(--shadow);overflow:hidden;position:relative}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bar span{margin-left:12px;flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--muted);padding:3px 12px}
+.page{padding:22px 22px 0;height:500px;position:relative}.sk{height:12px;border-radius:6px;background:var(--bg2);margin-bottom:11px}.sk.t{height:22px;width:62%;margin-bottom:16px;background:color-mix(in srgb,var(--line) 80%,transparent)}.sk.s{width:80%}.sk.x{width:46%}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.blocks div{height:78px;border-radius:12px;background:var(--bg2)}
+.chat{position:absolute;right:16px;bottom:16px;width:290px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(20,20,60,.22);overflow:hidden}
+.chat .h{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:13px 16px;font-size:14px}.chat .h b{display:block;font-size:14.5px}.chat .h small{opacity:.88;font-size:12px}
+.chat .b{padding:13px;display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.4}
+.m{padding:7px 11px;border-radius:13px;max-width:88%}.m.b{background:var(--bg2);align-self:flex-start;border-bottom-left-radius:4px}.m.u{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.m.t{background:var(--ok);color:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:1px solid var(--brand);color:var(--brand);border-radius:99px;padding:3px 10px;font-size:12px}
+.float{position:absolute;left:16px;top:118px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px 15px;font-size:13px;display:flex;gap:10px;align-items:center}.float::before{content:"";width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 5px rgba(229,72,77,.18)}
+
+.works{padding:30px 0 0;text-align:center;color:var(--muted);font-size:14px}.works .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.works span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:600;color:var(--ink2);font-size:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:var(--shadow);position:relative}
+.step .n{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:750;display:grid;place-items:center;margin-bottom:20px;box-shadow:0 8px 18px var(--glow)}
+.step h3{font-size:20px;letter-spacing:-.02em;margin-bottom:9px}.step p{margin:0;color:var(--muted);font-size:15.5px}
+.code{background:#0d1020;color:#cdd3f0;border-radius:12px;padding:13px 15px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:18px;word-break:break-all}.code em{color:#a5b4fc;font-style:normal}.code u{color:#86efac;text-decoration:none}
+
+/* features bento */
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:var(--shadow);grid-column:span 2;transition:transform .2s,box-shadow .2s;overflow:hidden;position:relative}
+.f:hover{transform:translateY(-4px);box-shadow:0 22px 50px -12px var(--glow),var(--shadow)}.f.w{grid-column:span 3}
+.f i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand);margin-bottom:18px}.f svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}.f p{margin:0;color:var(--muted);font-size:15.5px}
+.ill{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.ill .q{font-weight:650}.ill .a{color:var(--muted)}.ill .row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:11.5px;font-weight:700;color:#fff;border-radius:99px;padding:2px 10px}.hot{background:#e5484d}.warm{background:#e8930c}.cold{background:#8b92a6}
+.bars i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+
+/* demo */
+.demo{background:linear-gradient(135deg,#1b1c4a,#3b1d6e 60%,#5b2a8f);border-radius:30px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;color:#fff;position:relative;overflow:hidden}
+.demo::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.demo h2{font-size:clamp(30px,3.6vw,44px)}.demo p{color:rgba(255,255,255,.78);font-size:18px;margin:16px 0 0}
+.try{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}.try small{color:rgba(255,255,255,.65);font-size:13px;margin-bottom:2px}
+.try button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;padding:15px 20px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px);transition:background .15s,transform .15s}
+.try button::after{content:"\2192";opacity:.7}.try button:hover{background:rgba(255,255,255,.2);transform:translateX(4px)}
+
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;max-width:1020px;margin:0 auto}
+.p{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.p.hotp{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--brand),var(--brand2)) border-box;box-shadow:0 30px 70px -20px var(--glow);position:relative;transform:translateY(-10px)}
+.p.hotp::after{content:"Example";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:99px;white-space:nowrap}
+.p h3{font-size:18px;letter-spacing:-.01em}.p .d{color:var(--muted);font-size:14.5px;margin:6px 0 0;min-height:44px}.amt{font-size:52px;font-weight:800;letter-spacing:-.05em;margin:18px 0 4px;line-height:1}.amt small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+.p ul{list-style:none;padding:0;margin:22px 0 28px;flex:1;border-top:1px solid var(--line);padding-top:20px}.p li{padding:6px 0;color:var(--ink2);font-size:15px;display:flex;gap:11px}.p li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:color-mix(in srgb,var(--ok) 16%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.5 10.5 3 3 6-6.5' fill='none' stroke='%2312a671' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.p .btn{width:100%}.note{text-align:center;color:var(--muted);font-size:14px;margin-top:28px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin:0 auto 12px;max-width:780px;box-shadow:var(--shadow)}summary{cursor:pointer;font-weight:650;padding:19px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:16.5px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1;color:var(--brand);transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}details p{color:var(--muted);margin:0 0 20px;font-size:15.5px}
+.cta2{text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:30px;padding:72px 24px;position:relative;overflow:hidden;box-shadow:0 30px 80px -20px var(--glow)}
+.cta2::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 50% -20%,rgba(255,255,255,.3),transparent)}
+.cta2 h2{font-size:clamp(30px,3.8vw,46px);position:relative}.cta2 p{opacity:.9;margin:14px 0 30px;font-size:18px;position:relative}.cta2 .btn{background:#fff;color:var(--brand);box-shadow:0 12px 30px rgba(0,0,0,.2);position:relative}
+footer{padding:44px 0 56px;color:var(--muted);font-size:14.5px;margin-top:104px;border-top:1px solid var(--line)}footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}footer .logo{margin-right:auto;color:var(--ink)}footer a{margin-left:18px}footer a:hover{color:var(--ink)}
+
+@media(max-width:960px){
+ section{padding:68px 0}.wrap{padding:0 20px}.hero{padding:44px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:42px}
+ header nav{display:none}header .wrap{height:60px}.btn{padding:12px 20px}
+ h1{font-size:clamp(36px,10.4vw,48px);margin:18px 0}.lead{font-size:17.5px}.cta .btn{flex:1 1 100%}.stats{gap:26px}.stats b{font-size:22px}
+ .page{height:auto;padding-bottom:22px}.float{display:none}.chat{position:relative;right:auto;bottom:auto;width:auto;margin-top:20px}.blocks{display:none}.m.x{display:none}
+ .steps,.price{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.f,.f.w{grid-column:auto}.head{margin-bottom:38px}.head p{font-size:16.5px}
+ .demo{grid-template-columns:1fr;padding:34px 24px;border-radius:24px}.p.hotp{transform:none;margin-top:10px}.cta2{padding:52px 22px;border-radius:24px}footer{margin-top:68px}footer a{margin-left:0;margin-right:16px}
+}
+
+/* aurora glass identity */
+:root{--bg:#060712;--bg2:#0c0e1d;--ink:#f4f3ff;--ink2:#c9c7e4;--muted:#9a98bd;--line:rgba(255,255,255,.09);--card:#11132a;--brand:#8b7bff;--brand2:#22d3ee;--ok:#34e3a0;--glow:rgba(139,123,255,.38);--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 50px -24px rgba(0,0,0,.8)}
+@media(prefers-color-scheme:light){:root{--bg:#f6f4ff;--bg2:#ebe8fb;--ink:#150f33;--ink2:#40396a;--muted:#6b6590;--line:rgba(40,20,120,.12);--card:#ffffff;--brand:#6a4cff;--brand2:#0aa5c8;--ok:#0f9d6c;--glow:rgba(106,76,255,.28);--shadow:0 1px 2px rgba(30,10,90,.06),0 16px 40px -20px rgba(30,10,90,.25)}}
+body{background:var(--bg)}
+.grad{background:linear-gradient(110deg,var(--brand) 0%,var(--brand2) 45%,#ff7ad9 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 7s ease-in-out infinite alternate}@keyframes gs{to{background-position:100% 0}}
+.hero::before{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 100%;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%)}
+.hero::after{content:"";position:absolute;z-index:-1;left:50%;top:-120px;width:1100px;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side at 22% 50%,var(--brand),transparent),radial-gradient(closest-side at 62% 40%,var(--brand2),transparent),radial-gradient(closest-side at 85% 60%,#ff7ad9,transparent);filter:blur(70px);opacity:.42;animation:au 14s ease-in-out infinite alternate}
+@keyframes au{to{transform:translateX(-46%) translateY(30px) scale(1.08);opacity:.55}}
+h1{font-size:clamp(42px,5.4vw,78px);letter-spacing:-.05em;line-height:.98}
+header{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.btn{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 30px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.ghost{background:color-mix(in srgb,var(--card) 60%,transparent);backdrop-filter:blur(10px)}
+.pill,.browser,.f,.step,.p,details,.works span,.float,.chat{background:color-mix(in srgb,var(--card) 62%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.alt{background:transparent}
+.f{position:relative;isolation:isolate}.f::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--brand) 26%,transparent),transparent 65%);opacity:0;transition:opacity .3s}.f:hover::before{opacity:1}
+.f.w{grid-column:span 3}.bento .f:nth-child(1){grid-column:span 4}.bento .f:nth-child(2){grid-column:span 2}.bento .f:nth-child(5){grid-column:span 4}.bento .f:nth-child(6){grid-column:span 2}
+.chat .m{animation:mi .5s both}.chat .m:nth-child(1){animation-delay:.4s}.chat .m:nth-child(2){animation-delay:1.1s}.chat .m:nth-child(3){animation-delay:1.9s}.chat .m:nth-child(4){animation-delay:2.7s}.chat .m:nth-child(5){animation-delay:3.4s}.chat .m:nth-child(n+6){animation-delay:4s}@keyframes mi{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.float{animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-10px)}}
+.demo{background:linear-gradient(135deg,#1a1650,#3b1d8e 55%,#0b7a96)}
+.p.hotp{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--brand),var(--brand2),#ff7ad9) border-box}
+.cta2{background:linear-gradient(120deg,var(--brand),var(--brand2) 60%,#ff7ad9)}.cta2 .btn{color:#150f33}
+.sc-rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.sc-rv.sc-in{opacity:1;transform:none}
+.marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin-top:40px;color:var(--muted);font-size:14px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}.marq div{display:inline-block;padding:14px 0;animation:mq 40s linear infinite}.marq span{margin:0 26px}.marq b{color:var(--brand2);font-weight:600}@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:960px){.bento .f:nth-child(n){grid-column:auto}.hero::after{width:700px;height:420px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sc-rv{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/"><i><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></i>{{ business }}</a>
+<nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#demo">Live demo</a><a href="#pricing">Pricing</a></nav><a class="btn sm" href="/dashboard">Dashboard</a></div></header>
+
+<section class="hero"><div class="wrap"><div>
+<span class="pill"><b></b>Live on your site in about 5 minutes</span>
+<h1>The chat widget that turns visitors into <span class="grad">booked calls</span></h1>
+<p class="lead">One line of code. It answers questions from your own website, collects contact details, books calls, and hands over to you the moment a real person is needed.</p>
+<div class="cta"><a class="btn" href="/demo?open=1" target="_blank">Try the live demo</a><a class="btn ghost" href="/dashboard">Set up my widget</a></div>
+<p class="fine">Self-hosted. Your data stays on your server.</p>
+<div class="stats"><div><b>5 min</b>to go live</div><div><b>1 line</b>of code</div><div><b>0</b>config files</div></div></div>
+<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>nilecafe.example</span></div>
+<div class="page"><div class="sk t"></div><div class="sk s"></div><div class="sk"></div><div class="sk x"></div><div class="blocks"><div></div><div></div></div>
+<div class="float">Sara asked for a person</div>
+<div class="chat"><div class="h"><b>Nile Cafe</b><small>Online, replies in a moment</small></div><div class="b">
+<div class="m b">Hi! Ask me anything, or leave your email.</div><div class="chips"><span>Opening hours</span><span>Book a call</span></div>
+<div class="m u">can I book a call?</div><div class="m b x">Free times:<br>1. Tue 14:00 &nbsp; 2. Wed 10:00</div><div class="m u x">2</div><div class="m b x">Booked: Wed 10:00</div><div class="m u">can I talk to a person?</div><div class="m t">Hi, Ann here. Happy to help.</div></div></div></div></div></div>
+<div class="wrap works"><div>Works on any website</div><div class="row"><span>WordPress</span><span>Shopify</span><span>Wix</span><span>Webflow</span><span>Plain HTML</span></div></div></section>
+
+<div class="marq" aria-hidden="true"><div><span><b>&#9679;</b> answers from your own site</span><span><b>&#9679;</b> lead scoring: hot, warm, cold</span><span><b>&#9679;</b> books calls into free slots</span><span><b>&#9679;</b> live human handover</span><span><b>&#9679;</b> one script tag</span><span><b>&#9679;</b> answers from your own site</span><span><b>&#9679;</b> lead scoring: hot, warm, cold</span><span><b>&#9679;</b> books calls into free slots</span><span><b>&#9679;</b> live human handover</span><span><b>&#9679;</b> one script tag</span></div></div>
+<section id="how"><div class="wrap"><div class="head"><span class="eyebrow">How it works</span><h2>Set up in three steps</h2><p>No config files and no code to write. A guided setup walks you through it.</p></div>
+<div class="steps"><div class="step"><div class="n">1</div><h3>Name it and pick a colour</h3><p>Choose a password, a name and your brand colour. A live preview updates as you type.</p></div>
+<div class="step"><div class="n">2</div><h3>Teach it from your site</h3><p>Paste your website address. sitechat reads it and drafts answers. You keep the good ones.</p></div>
+<div class="step"><div class="n">3</div><h3>Paste one line</h3><p>Copy the snippet into your website. The widget appears, and the checklist ticks itself.</p><div class="code">&lt;<u>script</u> <em>src</em>="…/widget.js"<br><em>data-key</em>="sc_…" <em>async</em>&gt;&lt;/<u>script</u>&gt;</div></div></div></div></section>
+
+<section id="features" class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Features</span><h2>Everything a small team needs</h2><p>Built for businesses that want more leads from the traffic they already have.</p></div>
+<div class="bento">
+<div class="f w"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></i><h3>Answers from your own content</h3><p>Matches each question to your answers. When it is not sure, it says so and offers a person instead of guessing.</p><div class="ill"><div class="q">Do you deliver?</div><div class="a">Yes, within 5 km of the cafe. Orders over 200 EGP are free.</div></div></div>
+<div class="f w"><i><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.8L18.2 22 12 18l-6.2 4 1.5-7.6L2 9.6 9 9z"/></svg></i><h3>Lead scoring</h3><p>Every visitor gets a score from what they ask and whether they share contact details. Hot leads rise to the top.</p>
+<div class="ill bars"><div class="row"><span>Sara</span><span class="tag hot">hot</span></div><i style="width:86%"></i><div class="row"><span>Omar</span><span class="tag warm">warm</span></div><i style="width:52%"></i></div></div>
+<div class="f"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></i><h3>Call booking</h3><p>Offers your free times and books with one tap. No double bookings.</p></div>
+<div class="f"><i><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><h3>Human handover</h3><p>Visitors ask for a person, you get an alert and reply live in the same chat.</p></div>
+<div class="f"><i><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></i><h3>CRM webhooks</h3><p>New leads, bookings and handovers go to your CRM, signed and retried if your server is down.</p></div>
+</div>
+<p class="note">Also answers on Telegram and Discord when you add a token, in the same inbox.</p></div></section>
+
+<section id="demo"><div class="wrap"><div class="demo"><div><span class="eyebrow" style="color:#c4b5fd">Live demo</span><h2>Try it right now</h2><p>The bubble in the corner of this page is the real widget. Pick a question or type your own.</p></div>
+<div class="try"><small>Tap to ask</small><button onclick="window.__try('How much does it cost?')">How much does it cost?</button><button onclick="window.__try('Can I book a call?')">Can I book a call?</button><button onclick="window.__try('I want to talk to a person')">I want to talk to a person</button></div></div></div></section>
+
+<section id="pricing" style="padding-top:20px"><div class="wrap"><div class="head"><span class="eyebrow">Sample</span><h2>Sample pricing</h2><p>Placeholder plans and numbers. Replace them with your own offer.</p></div>
+<div class="price"><div class="p"><h3>Starter</h3><p class="d">For a single small site.</p><div class="amt">$0<small> / month</small></div><ul><li>1 website</li><li>FAQ answers</li><li>Lead inbox</li></ul><a class="btn ghost" href="/dashboard">Start free</a></div>
+<div class="p hotp"><h3>Growth</h3><p class="d">For teams that book calls.</p><div class="amt">$29<small> / month</small></div><ul><li>Everything in Starter</li><li>Call booking</li><li>Human handover alerts</li><li>CRM webhooks</li></ul><a class="btn" href="/dashboard">Choose Growth</a></div>
+<div class="p"><h3>Agency</h3><p class="d">For many clients and channels.</p><div class="amt">$99<small> / month</small></div><ul><li>Everything in Growth</li><li>Telegram and Discord</li><li>Your own branding</li><li>Priority support</li></ul><a class="btn ghost" href="/dashboard">Talk to us</a></div></div>
+<p class="note">Example plans. Edit the numbers in templates/landing.html to match your offer.</p></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="head" style="margin-bottom:36px"><span class="eyebrow">FAQ</span><h2>Questions</h2></div>
+<details><summary>Do I need to code?</summary><p>No. Paste one line into your website. Everything else is in the dashboard.</p></details>
+<details><summary>Where does my data live?</summary><p>On your own server, in one SQLite file. Nothing is sent to a third party unless you turn on the CRM webhook.</p></details>
+<details><summary>What if the bot does not know the answer?</summary><p>It says so and offers to pass the chat to a person. You get an alert and can answer live from the dashboard.</p></details></div></section>
+
+<section style="padding:0"><div class="wrap"><div class="cta2"><h2>Get your widget live today</h2><p>Takes about five minutes. No credit card, no config files.</p><a class="btn" href="/dashboard">Open the dashboard</a></div></div></section>
+<footer><div class="wrap"><a class="logo" href="/"><i><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></i>{{ business }}</a><span><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="/demo?open=1">Demo</a></span></div></footer>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.f').forEach(function(f){f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+var els=document.querySelectorAll('.step,.f,.p,.head,details,.demo,.cta2');
+if(rm){return}
+els.forEach(function(e){e.classList.add('sc-rv')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('sc-in');io.unobserve(x.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/widget.js" data-key="{{ key }}" async></script>
+<script>window.__try=function(t){window.dispatchEvent(new CustomEvent('sitechat:say',{detail:t}))}</script>
+</body></html>

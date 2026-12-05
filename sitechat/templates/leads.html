@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Conversations - sitechat{% endblock %}{% block body %}
+<div class="top"><h1>Conversations</h1></div>
+<div class="card"><form method="get" class="row"><select name="status" style="width:auto"><option value="">All statuses</option>{% for s in statuses %}<option {{ "selected" if s==status }}>{{ s }}</option>{% endfor %}</select>
+<input type="text" name="q" value="{{ q }}" placeholder="Search name, email, phone" style="width:260px"><button>Filter</button></form></div>
+<div class="card">{% if rows %}<table><tr><th>Who</th><th>Contact</th><th>Via</th><th>Status</th><th>Score</th><th>Last message</th></tr>
+{% for l in rows %}<tr><td><a href="/leads/{{ l.id }}">{{ l.name or "Visitor " ~ l.user_ref[-4:] }}</a></td><td>{{ l.email or l.phone or "-" }}</td><td>{{ l.channel }}</td><td>{{ l.status }}{% if l.state=="handover" %} <span class="pill tier-hot">needs you</span>{% endif %}</td>
+<td><span class="pill tier-{{ l.score|tier }}">{{ l.score }}</span></td><td class="muted">{{ l.last_user|when }}</td></tr>{% endfor %}</table>{% else %}<p class="muted">Nothing here yet. Conversations show up as soon as a visitor writes on your site.</p>{% endif %}</div>{% endblock %}

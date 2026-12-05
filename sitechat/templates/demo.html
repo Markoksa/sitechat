@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ business }} (demo site)</title>
+<style>
+:root{--ink:#1d2433;--muted:#6b7385;--bg:#fbfaf7;--card:#fff;--line:#ece8df;--acc:#2f7d6b}
+@media (prefers-color-scheme:dark){:root{--ink:#eef0f5;--muted:#9aa2b5;--bg:#12151c;--card:#1a1e28;--line:#2a3040;--acc:#4fb39c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+nav{max-width:960px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:24px;font-family:system-ui,sans-serif}nav b{font-size:20px;margin-right:auto}nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.hero{max-width:960px;margin:30px auto;padding:0 24px}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}.hero p{max-width:540px;color:var(--muted);font-size:18px}
+.hero a{display:inline-block;margin-top:12px;background:var(--acc);color:#fff;padding:12px 22px;border-radius:99px;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600}
+.grid{max-width:960px;margin:44px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.box h3{margin:0 0 8px}.box p{margin:0;color:var(--muted)}
+footer{max-width:960px;margin:60px auto;padding:0 24px;color:var(--muted);font-family:system-ui,sans-serif;font-size:13px}
+</style></head><body>
+<nav><b>{{ business }}</b><a href="#">Services</a><a href="#">About</a><a href="#">Contact</a></nav>
+<section class="hero"><h1>Friendly help, every day of the week.</h1><p>This is a pretend website. The chat bubble in the corner is the real sitechat widget, loaded with one script tag, exactly as it would be on your own site.</p><a href="#">Get a quote</a></section>
+<section class="grid"><div class="box"><h3>Fast answers</h3><p>Ask about prices, delivery or support. The bot replies at once.</p></div><div class="box"><h3>Real people</h3><p>Ask for a person and a teammate takes over the chat.</p></div><div class="box"><h3>Book a call</h3><p>Say "can I book a call?" and pick a time.</p></div></section>
+<footer>Demo page served by sitechat at /demo</footer>
+<script src="{{ snippet_src }}" data-key="{{ key }}"{% for k, v in overrides.items() %} data-{{ k }}="{{ v }}"{% endfor %}{% if open %} data-open{% endif %}></script>
+</body></html>

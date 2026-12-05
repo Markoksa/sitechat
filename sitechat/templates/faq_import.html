@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Review answers - sitechat{% endblock %}{% block body %}
+<div class="top"><h1>Found {{ found|length }} answers on your site</h1></div><p class="muted">From {{ url }}. Untick anything you do not want, and fix the wording if needed.</p>
+<form method="post" action="/faq/import/save"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% for f in found %}<div class="card"><label class="row" style="margin:0"><input type="checkbox" name="use{{ loop.index0 }}" value="1" checked style="width:auto"><b>Keep this one</b></label>
+<input type="text" name="q{{ loop.index0 }}" value="{{ f.question }}" style="margin-top:8px"><textarea name="a{{ loop.index0 }}" style="margin-top:8px">{{ f.answer }}</textarea></div>{% endfor %}
+<button>Save selected answers</button></form>{% endblock %}

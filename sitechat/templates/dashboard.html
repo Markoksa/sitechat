@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard - sitechat{% endblock %}{% block body %}
+<div class="top"><h1>Dashboard</h1></div>
+<div id="waiting" class="card waiting" style="display:none"><h2>Waiting for a person</h2><div id="wlist"></div></div>
+{% if todo %}<div class="card"><h2>Finish setting up</h2><div class="steps">{% for t in todo %}<div class="step"><i></i><span><a href="{{ t[1] }}">{{ t[0] }}</a></span></div>{% endfor %}</div></div>{% endif %}
+<div class="kpis">{% for k,l in [("total","visitors who wrote"),("engaged","chatting now"),("qualified","left contact details"),("booked","calls booked"),("hot","hot leads")] %}<div class="kpi {{ 'hot' if k=='hot' }}"><b>{{ f[k] }}</b><span>{{ l }}</span></div>{% endfor %}</div>
+<div class="split" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+<div class="card"><h2>Best leads right now</h2>{% if recent %}<table><tr><th>Who</th><th>Via</th><th>Score</th><th></th></tr>
+{% for l in recent %}<tr><td><a href="/leads/{{ l.id }}">{{ l.name or l.email or "Visitor " ~ l.user_ref[-4:] }}</a><div class="muted">{{ l.email or l.phone or "no contact yet" }}</div></td><td>{{ l.channel }}</td>
+<td style="width:110px"><div class="bar"><i style="width:{{ l.score }}%"></i></div></td><td><span class="pill tier-{{ l.score|tier }}">{{ l.score|tier }}</span></td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No conversations yet. Open the <a href="/demo?open=1" target="_blank">live demo</a> and say hello.</p>{% endif %}</div>
+<div class="card"><h2>Funnel</h2><div class="funnel">{% set top = [f.total,1]|max %}{% for k,l in [("total","Started"),("engaged","Chatting"),("qualified","Gave contact"),("booked","Booked"),("won","Won")] %}<div class="fr"><span>{{ l }}</span><div class="bar"><i style="width:{{ (f[k]*100/top)|round }}%"></i></div><b>{{ f[k] }}</b></div>{% endfor %}</div>
+<p class="muted" style="margin-top:14px">Free call times: {{ f.slots_free }}. {% if crm %}CRM sync: {{ pending }} waiting to be delivered.{% else %}CRM sync is off (set CRM_WEBHOOK_URL).{% endif %}</p></div></div>
+<script>window.addEventListener('live',function(e){var w=e.detail.waiting,box=document.getElementById('waiting');box.style.display=w.length?'block':'none';document.getElementById('wlist').innerHTML=w.map(function(x){return '<a class="w" href="/leads/'+x.id+'"><span class="pulse"></span><b>'+String(x.who).replace(/[<>&]/g,'')+'</b> asked for a person. Open the chat</a>'}).join('')});</script>
+{% endblock %}
